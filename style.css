@@ -1,0 +1,163 @@
+:root {
+  --purple-500: hsl(259, 100%, 65%);
+  --red-400: hsl(0, 100%, 67%);
+  --white: hsl(0, 100%, 100%);
+  --grey-100: hsl(0, 0%, 94%);
+  --grey-200: hsl(0, 0%, 86%);
+  --grey-500: hsl(0, 1%, 44%);
+  --black: hsl(0, 0%, 0%);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--grey-100);
+  font-family: 'Poppins', sans-serif;
+  padding: 1rem;
+}
+
+.card {
+  width: 100%;
+  max-width: 840px;
+  background-color: var(--white);
+  padding: 3rem 1.5rem;
+  border-radius: 24px 24px 120px 24px;
+}
+
+.attribution {
+  font-size: 0.6875rem;
+  text-align: center;
+  margin-top: 1.5rem;
+}
+
+.attribution a {
+  color: hsl(228, 45%, 44%);
+}
+
+.inputs-row {
+  display: flex;
+  gap: 1rem;
+  max-width: 540px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.field label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--grey-500);
+}
+
+.field input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--black);
+  border: 1px solid var(--grey-200);
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+@media (min-width: 600px) {
+  .field input {
+    font-size: 2rem; /* 32px */
+  }
+}
+
+.field input:focus {
+  border-color: var(--purple-500);
+}
+
+.error-msg {
+  font-size: 0.75rem;
+  font-style: italic;
+  color: var(--red-400);
+  min-height: 1rem;
+}
+
+.divider-action {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin: 2rem 0;
+}
+
+.divider-action hr {
+  width: 100%;
+  border: none;
+  border-top: 1px solid var(--grey-200);
+}
+
+.divider-action button {
+  position: relative;
+  flex-shrink: 0;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: none;
+  background-color: var(--purple-500);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.divider-action button:hover,
+.divider-action button:focus-visible {
+  background-color: var(--black);
+}
+
+.divider-action button img {
+  width: 24px;
+  height: 24px;
+}
+
+.results {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.result-item {
+  font-size: clamp(3.25rem, 8vw, 6rem);
+  font-weight: 800;
+  font-style: italic;
+  color: var(--black);
+}
+
+.result-item span {
+  color: var(--purple-500);
+}
+
+@media (max-width: 599px) {
+  .divider-action {
+    justify-content: center;
+    margin: 3.5rem 0;
+  }
+
+  .divider-action button {
+    position: absolute;
+    width: 56px;
+    height: 56px;
+  }
+}
